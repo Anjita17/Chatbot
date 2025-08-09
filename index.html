@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ementora AI Chatbot</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img
+        src="https://ementora.com/assets/img/logo.png"
+        alt="Ementora Logo"
+        class="logo"
+      />
+      <h1>Ementora AI Chatbot 🤖</h1>
+      <nav>
+        <button onclick="showSection('home')">🏠 Home</button>
+        <button onclick="showSection('login')">🔐 Login</button>
+        <button onclick="showSection('register')">📝 Register</button>
+        <button onclick="showSection('chat')">💬 Chat</button>
+        <button onclick="showSection('history')">🕓 History</button>
+        <button onclick="showSection('faqs')">❓ FAQs</button>
+        <button onclick="logout()">🚪 Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <h2>Welcome to Ementora Chatbot</h2>
+        <p>
+          This AI chatbot helps you find answers to common questions and explore
+          Ementora’s services.
+        </p>
+      </section>
+
+      <section id="login" class="page">
+        <h2>🔐 Login</h2>
+        <input type="text" id="loginUsername" placeholder="Username" />
+        <input type="password" id="loginPassword" placeholder="Password" />
+        <button onclick="login()">Login</button>
+      </section>
+
+      <section id="register" class="page">
+        <h2>📝 Register</h2>
+        <input type="text" id="registerUsername" placeholder="Username" />
+        <input type="password" id="registerPassword" placeholder="Password" />
+        <button onclick="register()">Register</button>
+      </section>
+
+      <section id="chat" class="page">
+        <h2>💬 Chat with the Bot</h2>
+
+        <div class="chat-container">
+          <div id="chatOutput" class="chat-output"></div>
+          <div class="chat-input">
+            <textarea
+              id="userMessage"
+              placeholder="Type your question..."
+            ></textarea>
+            <button onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" class="page">
+        <h2>🕓 Chat History</h2>
+        <div id="historyOutput">No previous chats yet.</div>
+      </section>
+
+      <section id="faqs" class="page">
+        <h2>❓ Frequently Asked Questions</h2>
+        <div id="faqOutput">
+          <ul>
+            <li>
+              <strong>What is Ementora?</strong> – A platform for mentorship and
+              skill development.
+            </li>
+            <li>
+              <strong>Is this chatbot free?</strong> – Yes, it's free for all
+              users.
+            </li>
+            <li>
+              <strong>Can I speak with real mentors?</strong> – Yes, this bot
+              helps connect you to them.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Navigation between sections
+      function showSection(sectionId) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+        document.getElementById(sectionId).classList.add("active");
+      }
+
+      // Dummy login/register/logout handlers (for now)
+      function login() {
+        alert("Login feature not implemented yet.");
+      }
+
+      function register() {
+        alert("Registration feature not implemented yet.");
+      }
+
+      function logout() {
+        alert("Logged out!");
+        showSection("home");
+      }
+
+      // Send chat message to backend and display response
+      async function sendMessage() {
+        const userInput = document.getElementById("userMessage").value.trim();
+        if (!userInput) return;
+
+        const outputDiv = document.getElementById("chatOutput");
+        outputDiv.innerHTML += `<div class="user"><strong>You:</strong> ${userInput}</div>`;
+        document.getElementById("userMessage").value = "";
+
+        try {
+          const response = await fetch("http://localhost:3000/api/chat", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ message: userInput }),
+          });
+
+          const data = await response.json();
+          outputDiv.innerHTML += `<div class="bot"><strong>Bot:</strong> ${data.reply}</div>`;
+        } catch (err) {
+          outputDiv.innerHTML += `<div class="bot error"><strong>Bot:</strong> Something went wrong. Try again later.</div>`;
+          console.error(err);
+        }
+
+        outputDiv.scrollTop = outputDiv.scrollHeight;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f2f4f8;
+  color: #333;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+.chat-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header img {
+  height: 60px;
+}
+
+header h1 {
+  font-size: 28px;
+  margin-top: 10px;
+  color: #0a2540;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 10px 0 30px;
+}
+
+.navbar button {
+  background-color: #dbeafe;
+  border: 1px solid #93c5fd;
+  padding: 8px 14px;
+  margin: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.navbar button:hover {
+  background-color: #93c5fd;
+  color: white;
+}
+
+section {
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #fafafa;
+}
+
+section h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+}
+
+section h2 i {
+  margin-right: 10px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+form input[type="text"],
+form input[type="password"] {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  width: 200px;
+  flex: 1 1 auto;
+}
+
+form button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: #1d4ed8;
+}
+
+#chat-form {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#chat-form input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+}
+
+#chat-form button {
+  background-color: #10b981;
+  color: white;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#chat-form button:hover {
+  background-color: #059669;
+}
+
+#chat-history {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.faqs ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.faqs li {
+  margin-bottom: 6px;
+}
